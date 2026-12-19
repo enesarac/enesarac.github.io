@@ -3,466 +3,814 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Orbit Privacy Policy / Gizlilik Politikasi</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Orbit gizlilik politikası / Orbit privacy policy">
+  <title>Orbit · Gizlilik Politikası / Privacy Policy</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0b0c10;
-      --panel: #12151d;
-      --text: #f5f7fb;
-      --muted: #b7becb;
+      --bg: #07080c;
+      --bg-2: #0b0c10;
+      --panel: #10131a;
+      --panel-2: #151a23;
+      --line: #222a36;
+      --line-strong: #2e3a4a;
+      --text: #f2f5fa;
+      --muted: #a9b3c2;
+      --soft: #7d8898;
       --cyan: #66fcf1;
-      --yellow: #ffd700;
-      --line: rgba(102, 252, 241, 0.2);
-      --button: rgba(255, 255, 255, 0.08);
-      --button-active: rgba(102, 252, 241, 0.18);
+      --cyan-dim: #45a29e;
+      --gold: #ffd54a;
+      --red: #ff4d3d;
+      --radius: 14px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #17212d 0, var(--bg) 42%, #050609 100%);
+      background:
+        radial-gradient(1px 1px at 12% 18%, #ffffff55 50%, transparent 51%),
+        radial-gradient(1px 1px at 78% 9%, #ffffff40 50%, transparent 51%),
+        radial-gradient(1px 1px at 42% 32%, #ffffff30 50%, transparent 51%),
+        radial-gradient(1px 1px at 88% 46%, #ffffff35 50%, transparent 51%),
+        radial-gradient(1px 1px at 22% 64%, #ffffff28 50%, transparent 51%),
+        radial-gradient(1px 1px at 63% 82%, #ffffff30 50%, transparent 51%),
+        radial-gradient(900px 520px at 50% -120px, #12202a 0, transparent 70%),
+        var(--bg);
+      background-attachment: fixed;
       color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.65;
+      font: 16px/1.7 var(--font);
+      -webkit-font-smoothing: antialiased;
     }
 
-    main {
-      width: min(980px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 44px 0 64px;
+    a { color: var(--cyan); text-underline-offset: 3px; }
+    a:hover { color: #a5fff8; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+    /* Header */
+    .hero {
+      padding: 56px 0 28px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 28px;
+      align-items: center;
     }
 
-    .card {
-      background: rgba(18, 21, 29, 0.94);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: clamp(20px, 4vw, 32px);
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.34);
-    }
+    .emblem { width: 112px; height: 112px; flex: none; }
+    .emblem .ring { fill: none; stroke: var(--cyan-dim); stroke-opacity: .45; stroke-width: 1.2; }
+    .emblem .ring-inner { stroke-opacity: .28; }
+    .emblem .sun { fill: var(--gold); }
+    .emblem .planet { fill: var(--cyan); }
+    .emblem .spin { transform-origin: 56px 56px; animation: orbit 9s linear infinite; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .emblem .spin { animation: none; } html { scroll-behavior: auto; } }
 
-    .topbar {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    h1, h2 {
-      line-height: 1.2;
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
     }
 
     h1 {
-      margin: 0 0 8px;
-      color: var(--cyan);
-      font-size: clamp(30px, 7vw, 50px);
-      letter-spacing: 0;
-    }
-
-    h2 {
-      margin: 32px 0 10px;
-      font-size: 22px;
-      color: #ffffff;
-    }
-
-    p, li {
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    strong {
-      color: var(--text);
-    }
-
-    a {
-      color: var(--cyan);
-    }
-
-    ul {
-      padding-left: 22px;
-    }
-
-    .meta {
-      color: #d7dce6;
       margin: 0;
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -.01em;
     }
 
-    .notice {
-      border-left: 4px solid var(--cyan);
-      padding: 12px 14px;
-      background: rgba(102, 252, 241, 0.07);
-      color: #eafefe;
-      border-radius: 10px;
-    }
-
-    .language-switch {
-      display: flex;
-      gap: 8px;
-      padding: 6px;
-      border: 1px solid var(--line);
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border: 1px solid var(--line-strong);
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.18);
+      background: #0f131a;
+      color: var(--muted);
+      font-size: 13px;
     }
+    .chip b { color: var(--text); font-weight: 600; }
 
-    .language-switch button {
-      min-width: 92px;
+    .lang {
+      display: inline-flex;
+      padding: 4px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: #0d1016;
+      align-self: start;
+    }
+    .lang button {
+      min-width: 84px;
+      padding: 8px 14px;
       border: 0;
       border-radius: 999px;
-      padding: 10px 14px;
-      background: var(--button);
-      color: var(--text);
-      font-weight: 700;
+      background: transparent;
+      color: var(--muted);
+      font: 600 14px var(--font);
       cursor: pointer;
     }
+    .lang button[aria-pressed="true"] { background: #13343a; color: var(--cyan); }
 
-    .language-switch button.active {
-      background: var(--button-active);
-      color: var(--cyan);
-      box-shadow: 0 0 18px rgba(102, 252, 241, 0.16);
+    /* Summary */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 40px;
+    }
+    .tile {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    }
+    .tile svg { width: 26px; height: 26px; display: block; margin-bottom: 10px; }
+    .tile h3 { margin: 0 0 4px; font-size: 16px; }
+    .tile p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+      align-items: start;
+      padding-bottom: 64px;
     }
 
-    .language-section[hidden] {
-      display: none;
+    .toc {
+      position: sticky;
+      top: 24px;
+      padding: 16px 8px 16px 0;
+      border-right: 1px solid var(--line);
     }
-
-    footer {
-      margin-top: 32px;
+    .toc p { margin: 0 0 8px 12px; color: var(--soft); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+    .toc li { counter-increment: toc; }
+    .toc a {
+      display: block;
+      padding: 5px 12px;
+      border-left: 2px solid transparent;
       color: var(--muted);
       font-size: 14px;
+      line-height: 1.45;
+      text-decoration: none;
+    }
+    .toc a::before { content: counter(toc) ". "; color: var(--soft); }
+    .toc a:hover { color: var(--text); }
+    .toc a.current { color: var(--cyan); border-left-color: var(--cyan); }
+
+    .doc section { padding: 4px 0 30px; border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+    .doc section:last-of-type { border-bottom: 0; }
+    .doc h2 {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin: 0 0 12px;
+      font-size: 23px;
+      line-height: 1.3;
+    }
+    .doc h2 .n { color: var(--cyan); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 1.6em; }
+    .doc h3 { margin: 22px 0 6px; font-size: 17px; color: var(--text); }
+    .doc p, .doc li { color: var(--muted); }
+    .doc strong { color: var(--text); font-weight: 600; }
+    .doc ul { padding-left: 20px; }
+    .doc li { margin: 4px 0; }
+    .doc li::marker { color: var(--cyan-dim); }
+
+    .groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
+    .group { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .group h3 { margin: 0 0 4px; font-size: 15px; color: var(--cyan); }
+    .group p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+
+    .table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 14.5px; }
+    .table th, .table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    .table th { color: var(--soft); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .table td { color: var(--muted); }
+    .table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #13343a; color: var(--cyan); font-size: 11.5px; font-weight: 700; vertical-align: 2px; }
+
+    .note {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid #1d3a3d;
+      border-left: 3px solid var(--cyan);
+      border-radius: 10px;
+      background: #0c171a;
+      color: #d4f4f1;
+    }
+    .note p { color: inherit; margin: 0; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+    .links a {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-size: 13.5px;
+      text-decoration: none;
     }
 
-    @media (max-width: 600px) {
-      .language-switch {
-        width: 100%;
-      }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--panel-2);
+    }
+    .contact span { color: var(--muted); }
+    .contact a { font-weight: 700; font-size: 17px; }
 
-      .language-switch button {
-        flex: 1;
-      }
+    footer { padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 13.5px; }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { display: none; }
+      .summary { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; gap: 16px; padding-top: 32px; }
+      .emblem { width: 72px; height: 72px; }
+      .lang { width: 100%; }
+      .lang button { flex: 1; }
+      .summary, .groups { grid-template-columns: 1fr; }
+      .table thead { display: none; }
+      .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+      .table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .table td { padding: 2px 0; border: 0; }
+      .table td:first-child { white-space: normal; margin-bottom: 2px; }
+      .table td[data-label]::before { content: attr(data-label) ": "; color: var(--soft); font-weight: 600; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .toc, .lang, .emblem { display: none; }
+      .layout { grid-template-columns: 1fr; }
+      .doc p, .doc li, .table td, .tile p, .group p { color: #222; }
+      a { color: #034; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <article class="card">
-      <div class="topbar">
-        <div>
-          <h1 id="page-title">Orbit Gizlilik Politikasi</h1>
-          <p class="meta">
-            <strong>Orbit</strong> · <span id="effective-date">16 Eylul 2026</span>
-          </p>
+  <header class="wrap hero">
+    <svg class="emblem" viewBox="0 0 112 112" aria-hidden="true">
+      <circle class="ring" cx="56" cy="56" r="48" />
+      <circle class="ring ring-inner" cx="56" cy="56" r="30" />
+      <circle class="sun" cx="56" cy="56" r="15" />
+      <g class="spin"><circle class="planet" cx="104" cy="56" r="6" /></g>
+    </svg>
+    <div>
+      <p class="eyebrow">Orbit</p>
+      <h1 data-tr="Gizlilik Politikası" data-en="Privacy Policy">Gizlilik Politikası</h1>
+      <div class="chips">
+        <span class="chip"><span data-tr="Yürürlük" data-en="Effective">Yürürlük</span> <b data-tr="19 Aralık 2026" data-en="December 19, 2026">19 Aralık 2026</b></span>
+        <span class="chip">Android · com.enesarac.orbit</span>
+        <span class="chip"><a href="#changes" data-tr="Bu güncellemede neler değişti?" data-en="What changed in this update?">Bu güncellemede neler değişti?</a></span>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" id="btn-tr" aria-pressed="true" onclick="setLanguage('tr')">Türkçe</button>
+      <button type="button" id="btn-en" aria-pressed="false" onclick="setLanguage('en')">English</button>
+    </div>
+  </header>
+
+  <!-- ============================== TÜRKÇE ============================== -->
+  <div id="policy-tr" lang="tr">
+    <div class="wrap">
+      <div class="summary">
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg>
+          <h3>Hesap yok</h3>
+          <p>Üyelik, giriş veya sohbet yok. Adınızı, e-postanızı ya da konumunuzu istemeyiz.</p>
         </div>
-        <div class="language-switch" aria-label="Language selection">
-          <button id="tr-button" class="active" type="button" onclick="setLanguage('tr')">Turkce</button>
-          <button id="en-button" type="button" onclick="setLanguage('en')">English</button>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>
+          <h3>İlerleme telefonunuzda</h3>
+          <p>Jeton, skor, mağaza eşyaları ve ayarlar cihazınızda saklanır. Bize ait bir sunucu yoktur.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z" fill="#66fcf1"/></svg>
+          <h3>Reklamlar</h3>
+          <p>Google AdMob reklam gösterir; reklam kimliği gibi teknik verileri işleyebilir.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <h3>Oyun analitiği</h3>
+          <p>Firebase ve Mixpanel'e adınız olmadan, takma adlı oyun olayları gönderilir.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>
+          <h3>Sıralama isteğe bağlı</h3>
+          <p>Google Play Games ile oturum açtıysanız skorlarınız Google'ın sıralama tablosuna gönderilir.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>
+          <h3>Ödeme Google'da</h3>
+          <p>Reklamları Kaldır ödemesini Google Play işler. Kart bilgilerinizi görmeyiz.</p>
         </div>
       </div>
+    </div>
 
-      <section id="policy-tr" class="language-section" lang="tr">
-        <p class="notice">
-          Bu gizlilik politikasi, Orbit mobil oyununda hangi verilerin hangi amaclarla islenebilecegini, reklam ve analiz servislerinin nasil kullanildigini ve kullanicilarin verileri uzerindeki seceneklerini aciklar.
-        </p>
+    <div class="wrap layout">
+      <nav class="toc" aria-label="İçindekiler"><p>İçindekiler</p><ol></ol></nav>
+      <main class="doc">
+        <section id="tr-scope">
+          <h2><span class="n">01</span>Kapsam ve geliştirici</h2>
+          <p>Bu politika, Google Play'de yayınlanan <strong>Orbit</strong> oyununun Android sürümü (paket adı <strong>com.enesarac.orbit</strong>) için geçerlidir. Orbit; hesap gerektirmeyen, tek oyunculu bir arcade oyunudur. Oyunda skor, jeton, mağaza eşyaları, tek kullanımlık yetenekler ve kozmetik seçimler gibi ilerleme bilgileri bulunur.</p>
+          <p><strong>Geliştirici:</strong> Enes Araç · <strong>İletişim:</strong> <a href="mailto:enesarac@outlook.com.tr">enesarac@outlook.com.tr</a></p>
+        </section>
 
-        <p class="meta">
-          <strong>Uygulama:</strong> Orbit<br>
-          <strong>Paket adi:</strong> com.enesarac.orbit<br>
-          <strong>Gelistirici:</strong> Enes Arac<br>
-          <strong>Yururluk tarihi:</strong> 16 Eylul 2026
-        </p>
+        <section id="tr-not-collected">
+          <h2><span class="n">02</span>İstemediğimiz veriler ve cihaz izinleri</h2>
+          <p>Orbit sizden ad, telefon numarası, e-posta, adres, kişi listesi, fotoğraf veya dosya, kamera, mikrofon, konum (GPS) ya da ödeme kartı bilgisi istemez. Uygulamada hesap, giriş sistemi, sohbet veya kullanıcıların paylaştığı içerik yoktur.</p>
+          <p>Orbit'in kullandığı Android izinleri:</p>
+          <ul>
+            <li><strong>İnternet ve ağ durumu:</strong> reklam, analitik, satın alma ve sıralama hizmetlerine bağlanmak için.</li>
+            <li><strong>Titreşim:</strong> jeton toplandığında ve bir meteor çekirdeğe ulaştığında kısa bir titreşim vermek için. Titreşim, ana menüdeki ses ve titreşim ayarlarından kapatılabilir. Bu izin hiçbir veri toplamaz.</li>
+            <li><strong>Reklam kimliği:</strong> Google Mobile Ads SDK tarafından eklenir; reklam gösterimi ve ölçümü için kullanılır.</li>
+          </ul>
+          <div class="note"><p>Aşağıda anlatılan Google ve Mixpanel hizmetleri cihaz ve kullanım hakkında teknik verileri otomatik olarak işleyebilir. Bu veriler adınızla eşleştirilmese de her durumda tamamen anonim kabul edilmemelidir.</p></div>
+        </section>
 
-        <h2>1. Kapsam</h2>
-        <p>
-          Bu politika, Android cihazlarda kullanilan Orbit oyunu icin gecerlidir. Orbit; hesap olusturma gerektirmeyen, tek oyunculu bir mobil arcade oyunudur. Oyunda skor, coin, magaza esyalari ve kozmetik secimler gibi ilerleme bilgileri bulunur.
-        </p>
+        <section id="tr-local">
+          <h2><span class="n">03</span>Cihazınızda saklanan veriler</h2>
+          <p>Oyunun çalışması ve ilerlemenizin korunması için aşağıdaki bilgiler telefonunuzda saklanır:</p>
+          <div class="groups">
+            <div class="group"><h3>Oyun ilerlemesi</h3><p>Jeton bakiyesi, en yüksek skor, açılan mağaza eşyaları, seçili gezegen, arka plan, iz efekti ve çekirdek görünümü, hazırda bekleyen tek kullanımlık yetenekler.</p></div>
+            <div class="group"><h3>Ayarlar</h3><p>Uygulama dili, seçili müzik parçası (veya müziğin kapalı olduğu), titreşim tercihi, öğreticinin görülüp görülmediği ve ilk uçuş hediyesinin verilip verilmediği.</p></div>
+            <div class="group"><h3>Reklam ve satın alma</h3><p>Ödüllü jeton reklamlarının günlük sınırı için tarih ve o gün izlenen reklam sayısı; Reklamları Kaldır hakkının önbelleği ve son başarılı Google Play sahiplik kontrolünün zamanı.</p></div>
+            <div class="group"><h3>Sıralama</h3><p>Henüz gönderilemeyen haftalık en iyi skor ve ait olduğu hafta; sıralamaya en son gönderilen en iyi skor.</p></div>
+          </div>
+          <p>Bu bilgiler Android'in uygulamaya özel depolama alanında tutulur ve Orbit tarafından geliştiriciye ait bir sunucuya gönderilmez. Uygulamayı kaldırarak veya Android ayarlarından uygulama verilerini temizleyerek bu verileri silebilirsiniz.</p>
+        </section>
 
-        <h2>2. Gelistiricinin Dogrudan Toplamadigi Veriler</h2>
-        <p>
-          Orbit, kullanicidan dogrudan ad, soyad, telefon numarasi, e-posta adresi, tam adres, kisi listesi, kamera, mikrofon, fotograf, dosya, hassas saglik bilgisi veya kart bilgisi istemez. Uygulamada kullanici hesabi veya giris sistemi yoktur. Bununla birlikte asagida aciklanan Google ve Mixpanel SDK'lari cihaz, uygulama kullanimi, reklam ve satin alma durumuyla ilgili teknik verileri otomatik olarak isleyebilir. Bu nedenle bu veriler kisisel isimle eslestirilmese bile her durumda tamamen anonim kabul edilmemelidir.
-        </p>
+        <section id="tr-services">
+          <h2><span class="n">04</span>Üçüncü taraf hizmetler</h2>
+          <p>Orbit; reklam, sıralama, analiz, hata raporlama ve satın alma için Google hizmetlerini, oyun analitiği için Mixpanel'i kullanır.</p>
+          <table class="table">
+            <thead><tr><th>Hizmet</th><th>Ne için</th><th>İşlenebilecek veriler</th></tr></thead>
+            <tbody>
+              <tr><td>Google AdMob</td><td data-label="Ne için">Ödüllü ve geçiş reklamları</td><td data-label="Veriler">IP adresi, reklam kimliği, uygulama seti kimliği, reklam etkileşimleri, tanılama bilgileri</td></tr>
+              <tr><td>Google Play Games <span class="tag">Yeni</span></td><td data-label="Ne için">İsteğe bağlı skor sıralaması</td><td data-label="Veriler">Play Games oyuncu kimliği ve profili, gönderilen skorlar</td></tr>
+              <tr><td>Firebase Analytics</td><td data-label="Ne için">Oyun dengesini ve deneyimi iyileştirmek</td><td data-label="Veriler">Takma adlı oyun olayları, kurulum kimliği, cihaz ve sürüm bilgisi</td></tr>
+              <tr><td>Firebase Crashlytics</td><td data-label="Ne için">Çökmeleri bulup düzeltmek</td><td data-label="Veriler">Hata kayıtları, cihaz ve sürüm bilgisi, kurulum kimliği</td></tr>
+              <tr><td>Google Play Faturalandırma</td><td data-label="Ne için">Reklamları Kaldır satın alımı</td><td data-label="Veriler">Ürün kimliği, satın alma ve sahiplik durumu</td></tr>
+              <tr><td>Mixpanel</td><td data-label="Ne için">Oyuncu devamlılığı ve özellik kullanımı</td><td data-label="Veriler">Seçili oyun olayları, takma adlı kurulum kimliği, cihaz ve sürüm bilgisi</td></tr>
+            </tbody>
+          </table>
 
-        <h2>3. Cihazda Yerel Olarak Saklanan Veriler</h2>
-        <p>Orbit, oyun deneyimini surdurmek icin bazi bilgileri cihazda yerel olarak saklar:</p>
-        <ul>
-          <li>Toplam coin miktari</li>
-          <li>En yuksek skor</li>
-          <li>Secili oyuncu rengi</li>
-          <li>Secili arka plan temasi</li>
-          <li>Secili iz efekti ve gunes gorunumu</li>
-          <li>Acik olan magaza esyalari</li>
-          <li>Hazir bekleyen enerji kalkani, jeton miknatisi ve yavaslatma alani gibi tek kullanimlik yetenekler</li>
-          <li>Secilen uygulama dili</li>
-          <li>Gunluk odullu reklam siniri icin tarih ve o gun izlenen reklam sayisi</li>
-          <li>Reklamsiz hak onbellegi ve son basarili Google Play sahiplik kontrol zamani</li>
-        </ul>
-        <p>
-          Bu bilgiler cihazdaki uygulama depolamasinda tutulur ve Orbit tarafindan herhangi bir gelistirici sunucusuna gonderilmez. Kullanici uygulamayi kaldirarak veya Android ayarlarindan uygulama verilerini temizleyerek bu yerel verileri silebilir.
-        </p>
+          <h3>Google AdMob</h3>
+          <p>Google Mobile Ads SDK; reklam gösterimi, ölçüm, analiz ve sahteciliği önleme amacıyla IP adresini (yaklaşık konum tahmini için kullanılabilir), Android reklam kimliğini, uygulama seti veya benzeri cihaz/uygulama kimliklerini, uygulamanın açılması ve dokunma gibi etkileşimleri, reklam etkileşimlerini ve performans/tanılama bilgilerini otomatik olarak toplayabilir ve Google ile paylaşabilir.</p>
 
-        <h2>4. Ucuncu Taraf Servisler</h2>
-        <p>Orbit; reklam, analiz, satin alma ve hata raporlama amaclariyla Google servislerini, ayrica oyun analitigi icin Mixpanel'i kullanir.</p>
-        <p><strong>Google AdMob:</strong> Orbit icinde odullu reklamlar ve oyun sonu gecis reklamlari kullanilabilir. Google Mobile Ads SDK; reklam gosterimi, olcum, analiz ve sahteciligi onleme amaclariyla IP adresini (yaklasik konum tahmini icin kullanilabilir), Android reklam kimligini, uygulama seti veya benzeri cihaz/uygulama tanimlayicilarini, uygulama acilisi ve dokunma gibi urun etkilesimlerini, reklam etkilesimlerini ve performans/tanilama bilgilerini otomatik olarak toplayabilir ve Google ile paylasabilir.</p>
-        <p><strong>Firebase Analytics:</strong> Orbit, oyunun dengesini ve kullanici deneyimini iyilestirmek icin takma adli/istatistiksel oyun olaylarini kaydeder. Ornek olaylar; oyun baslangici ve bitisi, skor esikleri, jeton toplama, odullu reklam kullanimi, magaza esyasi secimi ve Reklamlari Kaldir satin alma durum olaylaridir. Firebase; Firebase kurulum kimligi, uygulama ornegi ve oturum bilgileri, cihaz/isletim sistemi ve uygulama surumu gibi teknik bilgileri de isleyebilir. Orbit, Analytics'e ad, e-posta, serbest metin kullanici kimligi, satin alma jetonu veya siparis numarasi gondermez.</p>
-        <p><strong>Firebase Crashlytics:</strong> Uygulama cokmesi veya teknik hata olustugunda hata raporlari toplanabilir. Bu raporlar; yigin izleri, hata anindaki ilgili uygulama durumu, cihaz modeli ve ureticisi, isletim sistemi ve uygulama surumu, ag baglanti turu, oturum bilgileri, Crashlytics kurulum UUID'si ve hatadan onceki Analytics etkilesimlerinden olusan tanilama kayitlarini icerebilir. Orbit, Crashlytics'e kullanici adi veya e-posta adresi atamaz.</p>
-        <p><strong>Google Play Billing:</strong> Orbit istege bagli, kalici bir Reklamlari Kaldir urunu sunar. Satin alma, odeme yontemi, islem, iade ve sahiplik durumu Google Play tarafindan islenir. Satin alma sirasinda uygulama urun kimligi, satin alma durumu ve sahiplik sonucunu gecici olarak isleyebilir. Gelistirici kart numarasi veya baska bir odeme bilgisi almaz; satin alma jetonunu ya da siparis numarasini gelistirici sunucusunda saklamaz. Orbit, reklamsiz hakki etkinlestirmek, geri yuklemek veya iade sonrasinda kaldirmak icin Google Play sahipligini kontrol eder.</p>
-        <p><strong>Mixpanel:</strong> Orbit, oyuncu devamlılığını, oyun dengesini ve özellik kullanımını değerlendirmek için seçili oyun olaylarını Mixpanel'e gönderir: oyun başlangıcı ve bitişi, sınırlı skor eşikleri, oyun süresi, ödüllü jeton ve canlanma kullanımı, kozmetik seçimi ve Reklamları Kaldır satın alma durumları. SDK kurulum bazlı takma adlı bir kimlik ile cihaz, işletim sistemi ve uygulama sürümü gibi teknik bilgileri işler. Her jeton toplama veya dokunma Mixpanel'e gönderilmez. Orbit, Mixpanel'e ad, e-posta, ödeme kartı bilgisi, satın alma token'ı, sipariş numarası veya ham hata metni göndermez; kullanıcı profili, ekran kaydı ve Session Replay kullanmaz. Uygulama Mixpanel olaylarına ayrıca reklam kimliği eklemez. IP üzerinden konum zenginleştirmesi kapalıdır; bu, ağ iletişiminde IP adresinin hiç işlenmediği anlamına gelmez.</p>
-        <p><strong>Analitik başlangıcı ve tercihler:</strong> Mixpanel bağlantısı etkin olan üretim sürümlerinde analitik SDK uygulama açılışında otomatik hazırlanır. Bu sürümde Firebase Analytics veya Mixpanel için ayrı uygulama içi izin ekranı, analitiği kapatma düğmesi veya bulut verilerini silme düğmesi bulunmaz. Google reklam ayarları Mixpanel analitiğini kapatmaz. Veri işleme konusundaki talepleriniz için aşağıdaki iletişim adresini kullanabilirsiniz. Bu açıklama kullanıcıdan alınmış bir rıza beyanı değildir.</p>
-        <ul>
-          <li><a href="https://mixpanel.com/legal/privacy-policy/">Mixpanel Gizlilik Politikasi</a></li>
-          <li><a href="https://policies.google.com/privacy">Google Gizlilik Politikasi</a></li>
-          <li><a href="https://support.google.com/admob/answer/6128543">Google AdMob Politikasi</a></li>
-          <li><a href="https://firebase.google.com/support/privacy">Firebase Gizlilik ve Guvenlik Bilgileri</a></li>
-          <li><a href="https://firebase.google.com/docs/android/play-data-disclosure">Firebase Android Veri Aciklamalari</a></li>
-          <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads Veri Aciklamalari</a></li>
-          <li><a href="https://play.google.com/about/play-terms/">Google Play Hizmet Sartlari</a></li>
-        </ul>
+          <h3>Google Play Games Hizmetleri (sıralama)</h3>
+          <p>Orbit, günlük, haftalık ve tüm zamanlar skor sıralaması için Google Play Games Hizmetleri'ni kullanır. Cihazınızda bir Play Games profili varsa Google, oyun açıldığında sizi otomatik olarak oturum açmış sayabilir. Profiliniz yoksa sıralama düğmesine bastığınızda Google oturum açmanızı veya profil oluşturmanızı isteyebilir.</p>
+          <ul>
+            <li>Oturumunuz açıkken bir koşu bittiğinde skorunuz, Play Games oyuncu kimliğinizle birlikte Google'a gönderilir. Bağlantı yoksa skor cihazda bekletilir ve daha sonra gönderilir.</li>
+            <li>Oyun, sıralamadaki yerinizi gösterebilmek için oyuncu kimliğinizi, skorunuzu ve sıranızı Google'dan okuyabilir.</li>
+            <li>Sıralamada diğer oyuncular, Play Games ayarlarınıza bağlı olarak profil adınızı, avatarınızı ve skorunuzu görebilir.</li>
+            <li>Oynanan süreyle uyuşmayan, gerçek dışı görünen skorlar gönderilmez.</li>
+            <li>Orbit, Play Games kimliğinizi veya profil bilgilerinizi Firebase'e ya da Mixpanel'e göndermez.</li>
+          </ul>
+          <p>Play Games kullanmasanız da oyunun tamamını oynayabilirsiniz.</p>
 
-        <h2>5. Reklamlar ve Oduller</h2>
-        <p>
-          Orbit icinde odullu reklamlar bulunabilir. Kullanici bir odullu reklami izlemeyi tercih ederse oyun ici jeton veya devam etme hakki gibi oduller kazanabilir. Oyun sonrasinda gecis reklami gosterilebilir. Reklamlarin hazir olmamasi durumunda ilgili reklam butonu gecici olarak kullanilamaz olabilir. Odullu reklami acmamak odul verilmemesi disinda temel oyuna erisimi engellemez. Android/Google reklam ayarlarinda reklam kisilestirmesi ve reklam kimligi yonetilebilir; bu ayarlar reklamlarin tamamen kaldirilacagi anlamina gelmez.
-        </p>
+          <h3>Firebase Analytics</h3>
+          <p>Orbit, oyunun dengesini ve deneyimini iyileştirmek için takma adlı oyun olaylarını Firebase Analytics'e kaydeder: oyunun başlaması, bitmesi, duraklatılması, devam ettirilmesi ve yarıda bırakılması (skor, süre, ölüm nedeni, dokunma, yörünge değişimi ve duraklatma sayılarıyla); bir koşudaki belirli yörünge değişimleri; her 25 skorda bir skor eşiği; jeton toplama; ödüllü jeton ve canlanma kullanımı; kozmetik seçimi; öğreticinin başlatılması, tamamlanması veya atlanması; müzik parçası seçimi; sıralamanın açılması ve Reklamları Kaldır satın alma durumları. Firebase ayrıca Firebase kurulum kimliği, oturum bilgileri, cihaz modeli, işletim sistemi ve uygulama sürümü gibi teknik bilgileri işleyebilir. Orbit, Analytics'e ad, e-posta, serbest metin kullanıcı kimliği, Play Games kimliği, satın alma token'ı veya sipariş numarası göndermez.</p>
 
-        <h2>6. Verilerin Kullanim Amaclari</h2>
-        <p>
-          Reklamlari Kaldir urununu satin alan kullanicilara hak aktifken zorunlu oyun sonu gecis reklami gosterilmez. Jeton veya devam hakki veren odullu reklamlar kullanicinin secimine bagli olarak kullanilabilir. Google Play satin alimin iade veya iptal edildigini bildirirse hak sonraki basarili sahiplik kontrolunde kaldirilabilir.
-        </p>
-        <ul>
-          <li>Oyunun calismasini ve yerel ilerlemenin korunmasini saglamak</li>
-          <li>Reklam gosterimi ve odullu reklam mekanigini calistirmak</li>
-          <li>Oyun dengesini, performansi ve kullanici deneyimini iyilestirmek</li>
-          <li>Cokmeleri ve teknik hatalari tespit edip duzeltmek</li>
-          <li>Sahtecilik, kotuye kullanim ve guvenlik risklerini azaltmak</li>
-          <li>Satin alma sahipligini dogrulamak, geri yuklemek ve iade sonrasinda guncellemek</li>
-          <li>Istege bagli reklamsiz hakki dogrulamak, geri yuklemek ve surdurmek</li>
-        </ul>
+          <h3>Firebase Crashlytics</h3>
+          <p>Uygulama çöktüğünde veya teknik bir hata oluştuğunda hata raporu toplanabilir. Rapor; hata kaydını, hata anındaki ilgili uygulama durumunu, cihaz modelini ve üreticisini, işletim sistemi ve uygulama sürümünü, ağ bağlantı türünü, oturum bilgilerini, Crashlytics kurulum kimliğini ve hatadan önceki Analytics etkileşimlerinden oluşan tanılama kayıtlarını içerebilir. Orbit, Crashlytics'e kullanıcı adı veya e-posta adresi atamaz.</p>
 
-        <h2>7. Verilerin Paylasilmasi</h2>
-        <p>
-          Gelistirici kullanici verilerini satmaz veya kendi reklam musteri listelerini olusturmaz. Ancak Google AdMob, Firebase Analytics, Firebase Crashlytics ve Google Play Billing; reklam, analiz, hata raporlama, satin alma islemleri, guvenlik ve sahteciligi onleme amaclariyla yukarida belirtilen verileri Google hizmetleriyle isleyebilir veya paylasabilir. Bu aktarim, gelistiricinin kullaniciya ait kart bilgilerine eristigi anlamina gelmez.
-        </p>
+          <h3>Google Play Faturalandırma</h3>
+          <p>Orbit isteğe bağlı, kalıcı bir <strong>Reklamları Kaldır</strong> ürünü sunar. Satın almayı, ödeme yöntemini, işlemi, iadeyi ve sahiplik durumunu Google Play işler. Satın alma sırasında uygulama ürün kimliğini, satın alma durumunu ve sahiplik sonucunu geçici olarak işleyebilir. Geliştirici kart numarası veya başka bir ödeme bilgisi almaz; satın alma token'ını ya da sipariş numarasını bir sunucuda saklamaz. Orbit, reklamsız hakkı etkinleştirmek, geri yüklemek veya iade sonrasında kaldırmak için Google Play sahipliğini kontrol eder.</p>
 
-        <p>Mixpanel'e gönderilen sınırlı olaylar, kimlikler ve teknik bilgiler oyun analitiği amacıyla Mixpanel hizmetlerinde işlenir. Bu veriler kişisel bir isim içermese de tamamen anonim kabul edilmez.</p>
+          <h3>Mixpanel</h3>
+          <p>Orbit, oyuncu devamlılığını, oyun dengesini ve özelliklerin kullanımını değerlendirmek için seçili olayları Mixpanel'e gönderir:</p>
+          <ul>
+            <li>Oyunun başlaması, bitmesi, duraklatılması, devam ettirilmesi ve yarıda bırakılması; skor, en yüksek skor, süre, ölüm nedeni, ikinci gezegen aşaması ile dokunma, yörünge değişimi ve duraklatma sayıları.</li>
+            <li>Bir koşudaki 1., 5., 10., 25., 50. ve 100. yörünge değişimi.</li>
+            <li>Ödüllü jeton ve canlanma kullanımı, kozmetik seçimi.</li>
+            <li>Reklamları Kaldır satın alma durumları; başarısızlıkta yalnızca sınırlı bir hata türü.</li>
+          </ul>
+          <p>Her olayda, sürümün test mi yayın mı olduğunu belirten bir ortam etiketi bulunur. Skor eşikleri, tek tek jeton toplamalar, öğretici, müzik ve sıralama olayları Mixpanel'e gönderilmez. SDK, kuruluma bağlı takma adlı bir kimlik ile cihaz, işletim sistemi ve uygulama sürümü gibi teknik bilgileri işler. Orbit, Mixpanel'e ad, e-posta, ödeme bilgisi, satın alma token'ı, sipariş numarası, Play Games kimliği veya ham hata metni göndermez; kullanıcı profili, ekran kaydı ve Session Replay kullanmaz; olaylara reklam kimliği eklemez. IP adresinden konum çıkarma kapalıdır; bu, ağ iletişimi sırasında IP adresinin hiç işlenmediği anlamına gelmez.</p>
 
-        <h2>8. Cocuklarin Gizliligi</h2>
-        <p>
-          Orbit genel kitleye yonelik bir arcade oyunudur ve 13 yas altindaki cocuklara yonelik olarak tasarlanmamistir. Uygulamada hesap, sohbet veya kullanici tarafindan icerik paylasimi bulunmaz. Google ve Mixpanel SDK'lari teknik verileri otomatik olarak isleyebildiginden, hedef kitle ve reklam yapilandirmasi Google Play'in cocuklar ve aileler kurallariyla uyumlu tutulmalidir. Bir ebeveyn veya veli, resit olmayan bir kullanicinin verileri hakkinda endise duyarsa asagidaki iletisim adresinden gelistiriciye ulasabilir.
-        </p>
+          <h3>Analitik tercihleri</h3>
+          <p>Mixpanel bağlantısı etkin olan yayın sürümlerinde analitik SDK uygulama açılışında otomatik olarak hazırlanır. Bu sürümde Firebase Analytics veya Mixpanel için ayrı bir uygulama içi izin ekranı, analitiği kapatma düğmesi ya da bulut verilerini silme düğmesi bulunmaz. Google reklam ayarları Mixpanel analitiğini kapatmaz. Veri işlemeyle ilgili talepleriniz için aşağıdaki iletişim adresini kullanabilirsiniz. Bu açıklama sizden alınmış bir rıza beyanı değildir.</p>
 
-        <h2>9. Guvenlik</h2>
-        <p>
-          Yerel oyun verileri Android'in uygulamaya ozel depolama alaninda tutulur; ancak ayrica uctan uca sifrelenmis bir kasa olarak saklanmaz. Google ve Mixpanel servislerine aktarilan veriler TLS gibi aktarim sifrelemesi ve ilgili hizmet saglayicilarin guvenlik onlemleriyle korunur. Hicbir elektronik saklama veya aktarim yontemi mutlak guvenlik saglayamaz.
-        </p>
+          <ul class="links">
+            <li><a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a></li>
+            <li><a href="https://support.google.com/admob/answer/6128543">Google AdMob Politikası</a></li>
+            <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads veri açıklamaları</a></li>
+            <li><a href="https://firebase.google.com/support/privacy">Firebase gizlilik ve güvenlik</a></li>
+            <li><a href="https://firebase.google.com/docs/android/play-data-disclosure">Firebase Android veri açıklamaları</a></li>
+            <li><a href="https://play.google.com/about/play-terms/">Google Play Hizmet Şartları</a></li>
+            <li><a href="https://mixpanel.com/legal/privacy-policy/">Mixpanel Gizlilik Politikası</a></li>
+          </ul>
+        </section>
 
-        <h2>10. Veri Saklama ve Silme</h2>
-        <p>
-          Yerel oyun verileri, kullanici uygulamayi kaldirana veya uygulama verilerini temizleyene kadar cihazda kalabilir. Google servisleri tarafindan islenen reklam, analiz ve hata raporlama verileri ilgili Google/Firebase ayarlarina ve saklama surelerine tabidir.
-        </p>
-        <ul>
-          <li>Android ayarlarindan Orbit uygulama verilerini temizlemek</li>
-          <li>Orbit uygulamasini cihazdan kaldirmak</li>
-          <li>Android ayarlarindan reklam kimligini sifirlamak veya silmek</li>
-          <li>Google hesap ve reklam gizliligi ayarlarini yonetmek</li>
-        </ul>
-        <p>
-          Orbit hesap sistemi kullanmadigi ve gelistiriciye ait bir kullanici veritabani bulunmadigi icin gelistirici, ucuncu taraf SDK kayitlarini belirli bir kisiyle her zaman eslestiremeyebilir veya dogrudan silemeyebilir. Google tarafindan islenen veriler icin Google hesap, reklam ve gizlilik kontrolleri kullanilmalidir.
-        </p>
+        <section id="tr-ads">
+          <h2><span class="n">05</span>Reklamlar ve ödüller</h2>
+          <ul>
+            <li><strong>Ödüllü reklamlar isteğe bağlıdır.</strong> İzlerseniz mağazada 40 jeton (günde en fazla 3 kez), oyun bittiğinde koşu başına bir kez devam etme hakkı veya o koşuda kazandığınız jetonları ikiye katlama ödülü alabilirsiniz. Ödül yalnızca reklam sağlayıcı reklamın izlendiğini bildirdiğinde verilir. Ödüllü reklamı açmamak, o ödülü almamak dışında oyunu kısıtlamaz.</li>
+            <li><strong>Geçiş reklamları:</strong> uygun her ikinci oyun sonunda ve en az 90 saniye arayla gösterilebilir.</li>
+            <li><strong>Reklamları Kaldır</strong> satın alındığında zorunlu geçiş reklamları gösterilmez; ödüllü reklamlar isteğe bağlı olarak kullanılabilir kalır. Google Play satın alımın iade veya iptal edildiğini bildirirse hak, sonraki başarılı sahiplik kontrolünde kaldırılabilir.</li>
+            <li>Reklam hazır değilse ilgili düğme geçici olarak kullanılamayabilir.</li>
+            <li>Reklam kişiselleştirmesini ve reklam kimliğini Android/Google ayarlarından yönetebilirsiniz; bu ayarlar reklamları tamamen kaldırmaz.</li>
+          </ul>
+        </section>
 
-        <p>Mixpanel kayıtları ilgili proje ayarları ve hizmetin saklama/silme koşullarına tabidir. Uygulamayı kaldırmak veya yerel verileri temizlemek, Google ya da Mixpanel sunucularına daha önce gönderilmiş kayıtları otomatik olarak silmez. Mixpanel veri talepleri için geliştiriciyle iletişime geçilebilir; hesabın bulunmaması nedeniyle ilgili SDK kayıtlarının eşleştirilmesi için ek bilgi gerekebilir.</p>
+        <section id="tr-purposes">
+          <h2><span class="n">06</span>Verileri neden kullanıyoruz</h2>
+          <ul>
+            <li>Oyunu çalıştırmak ve ilerlemenizi cihazda korumak</li>
+            <li>Reklamları ve ödüllü reklam ödüllerini sağlamak</li>
+            <li>İsteğe bağlı skor sıralamasını çalıştırmak</li>
+            <li>Oyun dengesini, performansı ve deneyimi iyileştirmek</li>
+            <li>Çökmeleri ve teknik hataları bulup düzeltmek</li>
+            <li>Sahtecilik, kötüye kullanım ve güvenlik risklerini azaltmak</li>
+            <li>Reklamları Kaldır hakkını doğrulamak, geri yüklemek ve iade sonrasında güncellemek</li>
+          </ul>
+        </section>
 
-        <h2>11. Uluslararasi Veri Aktarimi</h2>
-        <p>
-          Google servisleri tarafindan islenen veriler, kullanicinin bulundugu ulke disindaki sunucularda islenebilir. Bu islemler Google'in gizlilik politikasi, hizmet sartlari ve veri isleme kosullarina tabidir.
-        </p>
+        <section id="tr-sharing">
+          <h2><span class="n">07</span>Verilerin paylaşılması</h2>
+          <p>Geliştirici kullanıcı verilerini satmaz ve kendi reklam müşteri listelerini oluşturmaz. Google AdMob, Google Play Games Hizmetleri, Firebase Analytics, Firebase Crashlytics ve Google Play Faturalandırma; yukarıda belirtilen verileri reklam, sıralama, analiz, hata raporlama, satın alma, güvenlik ve sahteciliği önleme amacıyla Google hizmetleri içinde işleyebilir veya paylaşabilir. Mixpanel'e gönderilen sınırlı olaylar, kimlikler ve teknik bilgiler oyun analitiği için Mixpanel hizmetlerinde işlenir. Bu aktarımlar geliştiricinin ödeme kartı bilgilerinize eriştiği anlamına gelmez.</p>
+        </section>
 
-        <p>Orbit'in Mixpanel projesi EU veri bölgesini ve Avrupa veri alım adresini kullanır. EU bölgesinin seçilmesi, Türkiye'deki kullanıcılar açısından yurt dışına veri aktarımını ortadan kaldırmaz; tek başına hukuki uygunluk güvencesi değildir. Mixpanel'in veri işleme koşulları ve uygulanabilir aktarım gereklilikleri ayrıca geçerlidir.</p>
+        <section id="tr-children">
+          <h2><span class="n">08</span>Çocukların gizliliği</h2>
+          <p>Orbit genel kitleye yönelik bir arcade oyunudur ve 13 yaşın altındaki çocuklara yönelik olarak tasarlanmamıştır. Uygulamada hesap, sohbet veya kullanıcıların paylaştığı içerik bulunmaz. Google ve Mixpanel SDK'ları teknik verileri otomatik olarak işleyebildiğinden hedef kitle ve reklam yapılandırması Google Play'in çocuklar ve aileler kurallarıyla uyumlu tutulur. Bir ebeveyn veya veli, reşit olmayan bir kullanıcının verileri hakkında endişe duyarsa aşağıdaki adresten geliştiriciye ulaşabilir.</p>
+        </section>
 
-        <h2>12. Kullanici Haklari ve Talepler</h2>
-        <p>
-          Kullanicilar, gecerli mevzuat kapsaminda kendileriyle ilgili verilerin islenip islenmedigini ogrenme, bilgi talep etme, yanlis bilgilerin duzeltilmesini isteme, silme veya islemeyi sinirlandirma talebinde bulunma ve uygun durumlarda islemeye itiraz etme haklarina sahip olabilir. Talepler asagidaki e-posta adresine gonderilebilir. Talebin kapsamina gore kimlik dogrulamasi veya Google'in kendi gizlilik araclarinin kullanilmasi gerekebilir.
-        </p>
+        <section id="tr-security">
+          <h2><span class="n">09</span>Güvenlik</h2>
+          <p>Yerel oyun verileri Android'in uygulamaya özel depolama alanında tutulur; ayrıca şifrelenmiş bir kasada saklanmaz. Google ve Mixpanel hizmetlerine aktarılan veriler TLS gibi aktarım şifrelemesiyle ve ilgili hizmet sağlayıcıların güvenlik önlemleriyle korunur. Hiçbir elektronik saklama veya aktarım yöntemi mutlak güvenlik sağlayamaz.</p>
+        </section>
 
-        <h2>13. Politika Degisiklikleri</h2>
-        <p>
-          Bu gizlilik politikasi zaman zaman guncellenebilir. Onemli degisikliklerde politika sayfasindaki yururluk tarihi guncellenir. Kanunen ayrica onay gereken bir degisiklik varsa yalnizca uygulamayi kullanmaya devam etmek onay yerine kabul edilmez.
-        </p>
+        <section id="tr-retention">
+          <h2><span class="n">10</span>Saklama ve silme</h2>
+          <p>Yerel oyun verileri, uygulamayı kaldırana veya uygulama verilerini temizleyene kadar cihazınızda kalır. Google hizmetlerinin işlediği reklam, sıralama, analiz ve hata raporlama verileri ilgili Google/Firebase ayarlarına ve saklama sürelerine, Mixpanel kayıtları ise proje ayarlarına ve hizmetin saklama/silme koşullarına tabidir.</p>
+          <ul>
+            <li>Android ayarlarından Orbit uygulama verilerini temizleyebilir veya Orbit'i kaldırabilirsiniz.</li>
+            <li>Android ayarlarından reklam kimliğini sıfırlayabilir veya silebilirsiniz.</li>
+            <li>Play Games uygulamasının ayarlarından profilinizi, görünürlüğünüzü ve bu oyuna ait Play Games verilerini yönetebilir veya silebilirsiniz.</li>
+            <li>Google hesabınızın reklam ve gizlilik ayarlarını yönetebilirsiniz.</li>
+          </ul>
+          <p>Uygulamayı kaldırmak veya yerel verileri temizlemek, Google'a ya da Mixpanel'e daha önce gönderilmiş kayıtları otomatik olarak silmez. Orbit'te hesap sistemi ve geliştiriciye ait bir kullanıcı veritabanı bulunmadığından geliştirici, üçüncü taraf SDK kayıtlarını belirli bir kişiyle her zaman eşleştiremeyebilir. Google'ın işlediği veriler için Google'ın hesap, reklam ve gizlilik kontrollerini kullanın. Mixpanel kayıtlarıyla ilgili talepler için geliştiriciye yazabilirsiniz; kayıtların bulunması için ek bilgi gerekebilir.</p>
+        </section>
 
-        <h2>14. Iletisim</h2>
-        <p>
-          Gizlilik politikasi veya veri talepleriyle ilgili sorular icin gelistiriciye asagidaki e-posta adresinden ulasabilirsiniz:
-        </p>
-        <p><strong>enesarac@outlook.com.tr</strong></p>
-      </section>
+        <section id="tr-transfers">
+          <h2><span class="n">11</span>Uluslararası veri aktarımı</h2>
+          <p>Google hizmetlerinin işlediği veriler, bulunduğunuz ülke dışındaki sunucularda işlenebilir ve Google'ın gizlilik politikası, hizmet şartları ve veri işleme koşullarına tabidir. Orbit'in Mixpanel projesi AB veri bölgesini ve Avrupa veri alım adresini kullanır. AB bölgesinin seçilmesi, Türkiye'deki kullanıcılar için yurt dışına aktarımı ortadan kaldırmaz ve tek başına hukuki uygunluk güvencesi değildir; Mixpanel'in veri işleme koşulları ve geçerli aktarım gereklilikleri ayrıca uygulanır.</p>
+        </section>
 
-      <section id="policy-en" class="language-section" lang="en" hidden>
-        <p class="notice">
-          This Privacy Policy explains what data may be processed in the Orbit mobile game, how advertising and analytics services are used, and what choices users have regarding their data.
-        </p>
+        <section id="tr-rights">
+          <h2><span class="n">12</span>Haklarınız</h2>
+          <p>Geçerli mevzuata (Türkiye'de KVKK, Avrupa'da GDPR gibi) bağlı olarak verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlış bilgilerin düzeltilmesini, silinmesini veya işlemenin sınırlandırılmasını isteme ve uygun durumlarda işlemeye itiraz etme haklarına sahip olabilirsiniz. Taleplerinizi aşağıdaki e-posta adresine gönderebilirsiniz. Talebin kapsamına göre kimlik doğrulaması veya Google'ın kendi gizlilik araçlarının kullanılması gerekebilir.</p>
+        </section>
 
-        <p class="meta">
-          <strong>App:</strong> Orbit<br>
-          <strong>Package name:</strong> com.enesarac.orbit<br>
-          <strong>Developer:</strong> Enes Arac<br>
-          <strong>Effective date:</strong> September 16, 2026
-        </p>
+        <section id="changes">
+          <h2><span class="n">13</span>Politika değişiklikleri</h2>
+          <p>Bu politika zaman zaman güncellenebilir. Önemli değişikliklerde bu sayfadaki yürürlük tarihi güncellenir. Mevzuat ayrıca onay gerektiriyorsa, uygulamayı kullanmaya devam etmek tek başına onay sayılmaz.</p>
+          <div class="note">
+            <p><strong>19 Aralık 2026 güncellemesi</strong></p>
+            <ul>
+              <li>Google Play Games skor sıralaması ve bu hizmetin işlediği veriler eklendi.</li>
+              <li>Titreşim izni ve cihazda saklanan yeni ayarlar (müzik, titreşim, öğretici, ilk uçuş hediyesi, bekleyen sıralama skorları) eklendi.</li>
+              <li>Ödüllü reklam ödülleri güncellendi: mağazada 40 jeton ve koşu jetonlarını ikiye katlama.</li>
+              <li>Firebase ve Mixpanel'e gönderilen olaylar uygulamadaki hâliyle eşleştirildi.</li>
+              <li>Sayfa yeni bir tasarıma kavuştu. Önceki sürümün tarihi: 16 Eylül 2026.</li>
+            </ul>
+          </div>
+        </section>
 
-        <h2>1. Scope</h2>
-        <p>
-          This policy applies to the Orbit game on Android devices. Orbit is a single-player mobile arcade game that does not require account registration. The game includes progress-related information such as score, coins, shop items, and cosmetic selections.
-        </p>
+        <section id="tr-contact">
+          <h2><span class="n">14</span>İletişim</h2>
+          <div class="contact">
+            <span>Gizlilik politikası ve veri talepleriniz için:</span>
+            <a href="mailto:enesarac@outlook.com.tr">enesarac@outlook.com.tr</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
-        <h2>2. Data Not Directly Collected by the Developer</h2>
-        <p>
-          Orbit does not directly ask users for their name, phone number, email address, full address, contacts, camera, microphone, photos, files, sensitive health information, or payment card details. The app does not include a user account or login system. However, the Google and Mixpanel SDKs described below may automatically process technical data related to the device, app usage, advertising, and purchase status. Therefore, this data should not always be considered fully anonymous even when it is not linked to a person's name.
-        </p>
+  <!-- ============================== ENGLISH ============================== -->
+  <div id="policy-en" lang="en" hidden>
+    <div class="wrap">
+      <div class="summary">
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg>
+          <h3>No account</h3>
+          <p>No sign-up, login or chat. We never ask for your name, email or location.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>
+          <h3>Progress stays on your phone</h3>
+          <p>Coins, scores, shop items and settings are stored on your device. We run no server of our own.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z" fill="#66fcf1"/></svg>
+          <h3>Ads</h3>
+          <p>Google AdMob shows ads and may process technical data such as the advertising ID.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <h3>Gameplay analytics</h3>
+          <p>Pseudonymous gameplay events go to Firebase and Mixpanel, without your name.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>
+          <h3>Rankings are optional</h3>
+          <p>If you are signed in to Google Play Games, your scores are sent to Google's leaderboard.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>
+          <h3>Payments stay with Google</h3>
+          <p>Google Play processes the Remove Ads payment. We never see your card details.</p>
+        </div>
+      </div>
+    </div>
 
-        <h2>3. Data Stored Locally on the Device</h2>
-        <p>Orbit stores certain information locally on the device to maintain the game experience:</p>
-        <ul>
-          <li>Total coin balance</li>
-          <li>High score</li>
-          <li>Selected player color</li>
-          <li>Selected background theme</li>
-          <li>Selected trail effect and sun skin</li>
-          <li>Unlocked shop items</li>
-          <li>Ready-to-use consumable skills such as the energy shield, coin magnet, and slow field</li>
-          <li>Selected application language</li>
-          <li>The date and number of rewarded ads watched that day for the daily reward limit</li>
-          <li>Cached remove-ads entitlement and the time of the last successful Google Play ownership check</li>
-        </ul>
-        <p>
-          This information is stored in the app storage on the device and is not sent by Orbit to a developer-operated server. Users can delete this local data by uninstalling the app or clearing the app data from Android settings.
-        </p>
+    <div class="wrap layout">
+      <nav class="toc" aria-label="Contents"><p>Contents</p><ol></ol></nav>
+      <main class="doc">
+        <section id="en-scope">
+          <h2><span class="n">01</span>Scope and developer</h2>
+          <p>This policy applies to the Android version of <strong>Orbit</strong> published on Google Play (package name <strong>com.enesarac.orbit</strong>). Orbit is a single-player arcade game that needs no account. The game keeps progress such as scores, coins, shop items, single-use skills and cosmetic choices.</p>
+          <p><strong>Developer:</strong> Enes Araç · <strong>Contact:</strong> <a href="mailto:enesarac@outlook.com.tr">enesarac@outlook.com.tr</a></p>
+        </section>
 
-        <h2>4. Third-Party Services</h2>
-        <p>Orbit uses Google services for advertising, analytics, purchases, and crash reporting, and Mixpanel for gameplay analytics.</p>
-        <p><strong>Google AdMob:</strong> Orbit may show rewarded ads and game-over interstitial ads. The Google Mobile Ads SDK may automatically collect and share with Google the IP address (which may be used to estimate approximate location), Android advertising ID, app set or similar device/app identifiers, product interactions such as app launches and taps, ad interactions, and performance/diagnostic information for ad delivery, measurement, analytics, and fraud prevention.</p>
-        <p><strong>Firebase Analytics:</strong> Orbit logs pseudonymous/statistical gameplay events to improve game balance and user experience. Examples include game start and game over, score milestones, coin collection, rewarded ad usage, shop item selection, and Remove Ads purchase-state events. Firebase may also process a Firebase installation ID, app-instance and session information, and technical information such as device/OS and app version. Orbit does not send names, email addresses, free-text user IDs, purchase tokens, or order numbers to Analytics.</p>
-        <p><strong>Firebase Crashlytics:</strong> If the app crashes or encounters a technical error, crash reports may be collected. These reports may include stack traces, relevant app state at the time of failure, device model and manufacturer, OS and app version, network connection type, session information, a Crashlytics installation UUID, and diagnostic breadcrumbs based on preceding Analytics interactions. Orbit does not assign a user name or email address to Crashlytics.</p>
-        <p><strong>Google Play Billing:</strong> Orbit offers an optional, permanent Remove Ads purchase. Google Play processes the purchase, payment method, transaction, refund, and ownership status. During the purchase flow, the app may temporarily process the product ID, purchase state, and ownership result. The developer does not receive card numbers or other payment credentials and does not store a purchase token or order number on a developer-operated server. Orbit checks Google Play ownership to activate, restore, or revoke the remove-ads entitlement after a refund.</p>
-        <p><strong>Mixpanel:</strong> Orbit sends selected gameplay events to Mixpanel to evaluate player retention, game balance, and feature usage: game start and game over, limited score milestones, gameplay duration, rewarded coins and revives, cosmetic selections, and Remove Ads purchase states. The SDK processes a pseudonymous installation-based identifier and technical information such as device, OS, and app version. Individual coin pickups and taps are not sent to Mixpanel. Orbit does not send names, email addresses, payment card details, purchase tokens, order numbers, or raw error messages to Mixpanel; it does not use user profiles, screen recording, or Session Replay. The app does not separately add advertising IDs to Mixpanel events. IP-based geolocation enrichment is disabled; this does not mean that IP addresses are never processed during network communication.</p>
-        <p><strong>Analytics startup and choices:</strong> In production builds with the Mixpanel connection enabled, the analytics SDK is initialized automatically when the app opens. This version has no separate in-app consent screen for Firebase Analytics or Mixpanel, no analytics opt-out button, and no cloud-data deletion button. Google advertising settings do not disable Mixpanel analytics. Please use the contact address below for data-processing requests. This disclosure is not a statement of consent obtained from the user.</p>
-        <ul>
-          <li><a href="https://mixpanel.com/legal/privacy-policy/">Mixpanel Privacy Policy</a></li>
-          <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
-          <li><a href="https://support.google.com/admob/answer/6128543">Google AdMob Policy</a></li>
-          <li><a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security Information</a></li>
-          <li><a href="https://firebase.google.com/docs/android/play-data-disclosure">Firebase Android Data Disclosures</a></li>
-          <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads Data Disclosures</a></li>
-          <li><a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a></li>
-        </ul>
+        <section id="en-not-collected">
+          <h2><span class="n">02</span>Data we do not ask for, and device permissions</h2>
+          <p>Orbit does not ask for your name, phone number, email, address, contacts, photos or files, camera, microphone, location (GPS) or payment card details. The app has no account, login, chat or user-shared content.</p>
+          <p>Android permissions Orbit uses:</p>
+          <ul>
+            <li><strong>Internet and network state:</strong> to reach the advertising, analytics, purchase and ranking services.</li>
+            <li><strong>Vibration:</strong> for a short buzz when you collect a coin and when an asteroid reaches the core. You can turn vibration off in the sound and vibration settings on the main menu. This permission collects no data.</li>
+            <li><strong>Advertising ID:</strong> added by the Google Mobile Ads SDK and used to serve and measure ads.</li>
+          </ul>
+          <div class="note"><p>The Google and Mixpanel services described below may automatically process technical data about your device and usage. Even when it is not linked to your name, this data should not always be treated as fully anonymous.</p></div>
+        </section>
 
-        <h2>5. Ads and Rewards</h2>
-        <p>
-          Orbit may include rewarded ads. If a user chooses to watch a rewarded ad, they may receive in-game coins or a continue/revive reward. Interstitial ads may be shown after gameplay ends. If an ad is not ready, the related ad button may be temporarily unavailable. Declining an optional rewarded ad does not block access to the core game, other than not receiving that reward. Ad personalization and the advertising ID can be managed in Android/Google ad settings; these settings do not necessarily remove all ads.
-        </p>
+        <section id="en-local">
+          <h2><span class="n">03</span>Data stored on your device</h2>
+          <p>To run the game and keep your progress, the following is stored on your phone:</p>
+          <div class="groups">
+            <div class="group"><h3>Game progress</h3><p>Coin balance, high score, unlocked shop items, the selected planet, background, trail and core look, and single-use skills waiting for the next run.</p></div>
+            <div class="group"><h3>Settings</h3><p>App language, the selected music track (or music off), the vibration choice, whether you have seen the tutorial and whether the first-flight gift was given.</p></div>
+            <div class="group"><h3>Ads and purchases</h3><p>The date and number of coin ads watched that day, for the daily limit; the cached Remove Ads entitlement and the time of the last successful Google Play ownership check.</p></div>
+            <div class="group"><h3>Rankings</h3><p>A weekly best score not sent yet, with its week, and the last best score sent to the leaderboard.</p></div>
+          </div>
+          <p>This information lives in Android's app-specific storage and is not sent by Orbit to any developer-run server. You can delete it by uninstalling the app or clearing its data in Android settings.</p>
+        </section>
 
-        <h2>6. Purposes of Data Processing</h2>
-        <p>
-          Users who purchase Remove Ads will not receive forced game-over interstitial ads while the entitlement is active. Optional rewarded ads for coins or continuing a run remain available by user choice. If Google Play reports that the purchase was refunded or revoked, the entitlement may be removed after the next successful ownership check.
-        </p>
-        <ul>
-          <li>To operate the game and preserve local progress</li>
-          <li>To provide ads and rewarded ad features</li>
-          <li>To improve game balance, performance, and user experience</li>
-          <li>To detect and fix crashes and technical issues</li>
-          <li>To reduce fraud, abuse, and security risks</li>
-          <li>To verify purchase ownership, restore it, and update it after a refund</li>
-          <li>To verify, restore, and maintain the optional remove-ads entitlement</li>
-        </ul>
+        <section id="en-services">
+          <h2><span class="n">04</span>Third-party services</h2>
+          <p>Orbit uses Google services for ads, rankings, analytics, crash reporting and purchases, and Mixpanel for gameplay analytics.</p>
+          <table class="table">
+            <thead><tr><th>Service</th><th>Used for</th><th>Data it may process</th></tr></thead>
+            <tbody>
+              <tr><td>Google AdMob</td><td data-label="Used for">Rewarded and interstitial ads</td><td data-label="Data">IP address, advertising ID, app set ID, ad interactions, diagnostics</td></tr>
+              <tr><td>Google Play Games <span class="tag">New</span></td><td data-label="Used for">Optional score rankings</td><td data-label="Data">Play Games player ID and profile, submitted scores</td></tr>
+              <tr><td>Firebase Analytics</td><td data-label="Used for">Improving balance and the experience</td><td data-label="Data">Pseudonymous gameplay events, installation ID, device and version info</td></tr>
+              <tr><td>Firebase Crashlytics</td><td data-label="Used for">Finding and fixing crashes</td><td data-label="Data">Crash logs, device and version info, installation ID</td></tr>
+              <tr><td>Google Play Billing</td><td data-label="Used for">The Remove Ads purchase</td><td data-label="Data">Product ID, purchase and ownership state</td></tr>
+              <tr><td>Mixpanel</td><td data-label="Used for">Retention and feature use</td><td data-label="Data">Selected gameplay events, pseudonymous installation ID, device and version info</td></tr>
+            </tbody>
+          </table>
 
-        <h2>7. Data Sharing</h2>
-        <p>
-          The developer does not sell user data or create its own advertising customer lists. However, Google AdMob, Firebase Analytics, Firebase Crashlytics, and Google Play Billing may process or share the data described above with Google services for advertising, analytics, crash reporting, purchase processing, security, and fraud prevention. This processing does not give the developer access to users' payment card details.
-        </p>
+          <h3>Google AdMob</h3>
+          <p>For ad delivery, measurement, analytics and fraud prevention, the Google Mobile Ads SDK may automatically collect and share with Google the IP address (which may be used to estimate approximate location), the Android advertising ID, app set or similar device/app identifiers, interactions such as app launches and taps, ad interactions, and performance/diagnostic information.</p>
 
-        <p>The limited events, identifiers, and technical information sent to Mixpanel are processed by Mixpanel services for gameplay analytics. These records are not considered fully anonymous merely because they do not contain a person's name.</p>
+          <h3>Google Play Games Services (rankings)</h3>
+          <p>Orbit uses Google Play Games Services for daily, weekly and all-time score rankings. If your device has a Play Games profile, Google may sign you in automatically when the game starts. If not, Google may ask you to sign in or create a profile when you tap the ranking button.</p>
+          <ul>
+            <li>While you are signed in, the score of each finished run is sent to Google with your Play Games player ID. Without a connection, the score waits on the device and is sent later.</li>
+            <li>To show your place in the rankings, the game may read your player ID, score and rank from Google.</li>
+            <li>Depending on your Play Games settings, other players may see your profile name, avatar and score in the rankings.</li>
+            <li>Scores that do not fit the time played are not sent.</li>
+            <li>Orbit does not send your Play Games ID or profile details to Firebase or Mixpanel.</li>
+          </ul>
+          <p>You can play the whole game without Play Games.</p>
 
-        <h2>8. Children's Privacy</h2>
-        <p>
-          Orbit is a general-audience arcade game and is not designed for children under 13. The app has no account, chat, or user-content sharing features. Because Google and Mixpanel SDKs may automatically process technical data, the app's audience and advertising configuration must remain consistent with Google Play's children and families requirements. A parent or guardian concerned about data relating to a minor may contact the developer using the address below.
-        </p>
+          <h3>Firebase Analytics</h3>
+          <p>To improve game balance and the experience, Orbit logs pseudonymous gameplay events to Firebase Analytics: a run starting, ending, being paused, resumed or abandoned (with score, duration, cause of death and counts of taps, orbit switches and pauses); certain orbit switches within a run; a score milestone every 25 points; coin pickups; rewarded coins and revives; cosmetic choices; the tutorial being started, completed or skipped; music track choices; the ranking screen being opened; and Remove Ads purchase states. Firebase may also process a Firebase installation ID, session information, device model, operating system and app version. Orbit does not send names, email addresses, free-text user IDs, Play Games IDs, purchase tokens or order numbers to Analytics.</p>
 
-        <h2>9. Security</h2>
-        <p>
-          Local game data is stored in Android's app-specific storage, but it is not kept in a separately end-to-end encrypted vault. Data transmitted to Google and Mixpanel services is protected by transport encryption such as TLS and the safeguards of the relevant service providers. No electronic storage or transmission method can provide absolute security.
-        </p>
+          <h3>Firebase Crashlytics</h3>
+          <p>When the app crashes or hits a technical error, a crash report may be collected. It may include the error trace, relevant app state at the time, device model and manufacturer, operating system and app version, network type, session information, a Crashlytics installation ID and breadcrumbs of preceding Analytics events. Orbit does not assign a user name or email address to Crashlytics.</p>
 
-        <h2>10. Data Retention and Deletion</h2>
-        <p>
-          Local game data may remain on the device until the user uninstalls the app or clears the app data. Advertising, analytics, and crash reporting data processed by Google services is subject to the applicable Google/Firebase settings and retention periods.
-        </p>
-        <ul>
-          <li>Clear Orbit app data from Android settings</li>
-          <li>Uninstall Orbit from the device</li>
-          <li>Reset or delete the Android advertising ID</li>
-          <li>Manage Google account and ad privacy settings</li>
-        </ul>
-        <p>
-          Because Orbit has no account system or developer-operated user database, the developer may not always be able to identify or directly delete a specific person's records held by third-party SDKs. Users should use Google's account, advertising, and privacy controls for data processed by Google.
-        </p>
+          <h3>Google Play Billing</h3>
+          <p>Orbit offers an optional, permanent <strong>Remove Ads</strong> purchase. Google Play processes the purchase, payment method, transaction, refunds and ownership. During a purchase the app may briefly handle the product ID, purchase state and ownership result. The developer never receives card numbers or other payment credentials and stores no purchase token or order number on a server. Orbit checks Google Play ownership to turn the ad-free entitlement on, restore it, or remove it after a refund.</p>
 
-        <p>Mixpanel records are subject to the project's settings and the service's retention/deletion conditions. Uninstalling the app or clearing local data does not automatically delete records already sent to Google or Mixpanel servers. Contact the developer for Mixpanel data requests; without an account system, additional information may be needed to locate the relevant SDK records.</p>
+          <h3>Mixpanel</h3>
+          <p>To understand retention, game balance and feature use, Orbit sends selected events to Mixpanel:</p>
+          <ul>
+            <li>A run starting, ending, being paused, resumed or abandoned, with score, high score, duration, cause of death, the second-planet phase and counts of taps, orbit switches and pauses.</li>
+            <li>The 1st, 5th, 10th, 25th, 50th and 100th orbit switch of a run.</li>
+            <li>Rewarded coins and revives, and cosmetic choices.</li>
+            <li>Remove Ads purchase states; on failure, only a limited error category.</li>
+          </ul>
+          <p>Each event carries an environment label saying whether it came from a test or a release build. Score milestones, individual coin pickups and tutorial, music and ranking events are not sent to Mixpanel. The SDK processes a pseudonymous installation-based ID and technical information such as device, operating system and app version. Orbit does not send names, email addresses, payment details, purchase tokens, order numbers, Play Games IDs or raw error messages to Mixpanel; it uses no user profiles, screen recording or Session Replay, and adds no advertising ID to events. IP-based geolocation is turned off; this does not mean IP addresses are never processed during network communication.</p>
 
-        <h2>11. International Data Transfers</h2>
-        <p>
-          Data processed by Google services may be processed on servers outside the user's country. These operations are subject to Google's privacy policy, terms, and data processing conditions.
-        </p>
+          <h3>Analytics choices</h3>
+          <p>In release builds with Mixpanel enabled, the analytics SDK starts automatically when the app opens. This version has no separate in-app consent screen for Firebase Analytics or Mixpanel, no analytics opt-out switch and no button to delete cloud data. Google ad settings do not turn off Mixpanel analytics. For data requests, use the contact address below. This notice is not a record of consent obtained from you.</p>
 
-        <p>Orbit's Mixpanel project uses EU data residency and the European ingestion endpoint. Choosing EU residency does not eliminate international transfers for users in Türkiye and does not itself guarantee legal compliance. Mixpanel's data-processing terms and applicable transfer requirements must also be considered.</p>
+          <ul class="links">
+            <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+            <li><a href="https://support.google.com/admob/answer/6128543">Google AdMob policies</a></li>
+            <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads data disclosure</a></li>
+            <li><a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a></li>
+            <li><a href="https://firebase.google.com/docs/android/play-data-disclosure">Firebase Android data disclosure</a></li>
+            <li><a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a></li>
+            <li><a href="https://mixpanel.com/legal/privacy-policy/">Mixpanel Privacy Policy</a></li>
+          </ul>
+        </section>
 
-        <h2>12. User Rights and Requests</h2>
-        <p>
-          Depending on applicable law, users may have rights to ask whether data relating to them is processed, request information, correct inaccurate data, request deletion or restriction, and object to certain processing where applicable. Requests can be sent to the email address below. Depending on the scope of a request, identity verification or use of Google's own privacy tools may be required.
-        </p>
+        <section id="en-ads">
+          <h2><span class="n">05</span>Ads and rewards</h2>
+          <ul>
+            <li><strong>Rewarded ads are optional.</strong> If you watch one you can get 40 coins in the shop (up to 3 times a day), one revive per run when the game ends, or double the coins you earned in that run. A reward is given only when the ad provider reports that the ad was watched. Skipping a rewarded ad only means not getting that reward.</li>
+            <li><strong>Interstitial ads</strong> may be shown after every second eligible game over, at least 90 seconds apart.</li>
+            <li>With <strong>Remove Ads</strong>, forced interstitial ads are not shown; optional rewarded ads stay available. If Google Play reports a refund or revocation, the entitlement may be removed after the next successful ownership check.</li>
+            <li>If an ad is not ready, its button may be unavailable for a while.</li>
+            <li>You can manage ad personalization and the advertising ID in Android/Google settings; these settings do not remove all ads.</li>
+          </ul>
+        </section>
 
-        <h2>13. Changes to This Policy</h2>
-        <p>
-          This Privacy Policy may be updated from time to time. If important changes are made, the effective date on this page will be updated. Where applicable law requires separate consent, continued use of the app alone will not be treated as a substitute for that consent.
-        </p>
+        <section id="en-purposes">
+          <h2><span class="n">06</span>Why we use data</h2>
+          <ul>
+            <li>To run the game and keep your progress on the device</li>
+            <li>To show ads and deliver rewarded-ad rewards</li>
+            <li>To run the optional score rankings</li>
+            <li>To improve game balance, performance and the experience</li>
+            <li>To find and fix crashes and technical errors</li>
+            <li>To reduce fraud, abuse and security risks</li>
+            <li>To verify, restore and, after a refund, update the Remove Ads entitlement</li>
+          </ul>
+        </section>
 
-        <h2>14. Contact</h2>
-        <p>
-          For questions about this Privacy Policy or privacy-related requests, you can contact the developer at:
-        </p>
-        <p><strong>enesarac@outlook.com.tr</strong></p>
-      </section>
+        <section id="en-sharing">
+          <h2><span class="n">07</span>Data sharing</h2>
+          <p>The developer does not sell user data or build advertising customer lists. Google AdMob, Google Play Games Services, Firebase Analytics, Firebase Crashlytics and Google Play Billing may process or share the data described above within Google services for advertising, rankings, analytics, crash reporting, purchases, security and fraud prevention. The limited events, identifiers and technical information sent to Mixpanel are processed by Mixpanel for gameplay analytics. None of this gives the developer access to your payment card details.</p>
+        </section>
 
-      <footer>
-        Orbit · Privacy Policy / Gizlilik Politikasi
-      </footer>
-    </article>
-  </main>
+        <section id="en-children">
+          <h2><span class="n">08</span>Children's privacy</h2>
+          <p>Orbit is a general-audience arcade game and is not designed for children under 13. The app has no account, chat or user-shared content. Because the Google and Mixpanel SDKs may automatically process technical data, the app's audience and ad setup are kept consistent with Google Play's children and families requirements. A parent or guardian concerned about a minor's data can contact the developer at the address below.</p>
+        </section>
+
+        <section id="en-security">
+          <h2><span class="n">09</span>Security</h2>
+          <p>Local game data is kept in Android's app-specific storage; it is not stored in a separately encrypted vault. Data sent to Google and Mixpanel is protected by transport encryption such as TLS and by the providers' own safeguards. No method of electronic storage or transmission is completely secure.</p>
+        </section>
+
+        <section id="en-retention">
+          <h2><span class="n">10</span>Retention and deletion</h2>
+          <p>Local game data stays on your device until you uninstall the app or clear its data. Advertising, ranking, analytics and crash data processed by Google follows the relevant Google/Firebase settings and retention periods; Mixpanel records follow the project settings and Mixpanel's retention and deletion terms.</p>
+          <ul>
+            <li>Clear Orbit's app data or uninstall Orbit from Android settings.</li>
+            <li>Reset or delete the advertising ID in Android settings.</li>
+            <li>Manage or delete your profile, its visibility and this game's Play Games data in the Play Games app settings.</li>
+            <li>Manage the ad and privacy settings of your Google account.</li>
+          </ul>
+          <p>Uninstalling the app or clearing local data does not automatically delete records already sent to Google or Mixpanel. Because Orbit has no account system or developer-run user database, the developer may not always be able to match third-party SDK records to a specific person. For data processed by Google, use Google's account, ad and privacy controls. For Mixpanel records, write to the developer; extra information may be needed to find them.</p>
+        </section>
+
+        <section id="en-transfers">
+          <h2><span class="n">11</span>International transfers</h2>
+          <p>Data processed by Google services may be processed on servers outside your country and is subject to Google's privacy policy, terms and data processing terms. Orbit's Mixpanel project uses EU data residency and the European ingestion endpoint. Choosing the EU region does not remove international transfers for users in Türkiye and is not by itself a guarantee of legal compliance; Mixpanel's data processing terms and applicable transfer requirements also apply.</p>
+        </section>
+
+        <section id="en-rights">
+          <h2><span class="n">12</span>Your rights</h2>
+          <p>Depending on applicable law (such as KVKK in Türkiye or the GDPR in Europe), you may have the right to know whether your data is processed, request information, ask for correction, deletion or restriction, and object to certain processing. Send requests to the email address below. Depending on the request, identity verification or Google's own privacy tools may be needed.</p>
+        </section>
+
+        <section id="changes-en">
+          <h2><span class="n">13</span>Changes to this policy</h2>
+          <p>This policy may be updated from time to time. For important changes, the effective date on this page is updated. Where the law requires separate consent, continuing to use the app is not by itself treated as consent.</p>
+          <div class="note">
+            <p><strong>December 19, 2026 update</strong></p>
+            <ul>
+              <li>Added Google Play Games score rankings and the data that service processes.</li>
+              <li>Added the vibration permission and new settings stored on the device (music, vibration, tutorial, first-flight gift, pending ranking scores).</li>
+              <li>Updated rewarded-ad rewards: 40 coins in the shop and doubling a run's coins.</li>
+              <li>Matched the events sent to Firebase and Mixpanel to the app as it is.</li>
+              <li>New page design. Previous version dated September 16, 2026.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="en-contact">
+          <h2><span class="n">14</span>Contact</h2>
+          <div class="contact">
+            <span>For questions about this policy or data requests:</span>
+            <a href="mailto:enesarac@outlook.com.tr">enesarac@outlook.com.tr</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="wrap">
+    Orbit · <span data-tr="Gizlilik Politikası · Yürürlük 19 Aralık 2026" data-en="Privacy Policy · Effective December 19, 2026">Gizlilik Politikası · Yürürlük 19 Aralık 2026</span>
+  </footer>
 
   <script>
-    const labels = {
-      tr: {
-        title: 'Orbit Gizlilik Politikasi',
-        date: '16 Eylul 2026'
-      },
-      en: {
-        title: 'Orbit Privacy Policy',
-        date: 'September 16, 2026'
+    (function () {
+      var sections = {
+        tr: document.getElementById('policy-tr'),
+        en: document.getElementById('policy-en')
+      };
+      var observer = null;
+
+      function buildToc(root) {
+        var list = root.querySelector('.toc ol');
+        if (!list || list.children.length) return;
+        root.querySelectorAll('.doc section').forEach(function (section) {
+          var heading = section.querySelector('h2');
+          var label = heading.cloneNode(true);
+          var number = label.querySelector('.n');
+          if (number) number.remove();
+          var item = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = '#' + section.id;
+          link.textContent = label.textContent.trim();
+          item.appendChild(link);
+          list.appendChild(item);
+        });
       }
-    };
 
-    function setLanguage(language) {
-      const isEnglish = language === 'en';
-      document.documentElement.lang = isEnglish ? 'en' : 'tr';
-      document.getElementById('policy-tr').hidden = isEnglish;
-      document.getElementById('policy-en').hidden = !isEnglish;
-      document.getElementById('tr-button').classList.toggle('active', !isEnglish);
-      document.getElementById('en-button').classList.toggle('active', isEnglish);
-      document.getElementById('page-title').textContent = labels[language].title;
-      document.getElementById('effective-date').textContent = labels[language].date;
-      window.history.replaceState(null, '', '#' + language);
-    }
+      function watch(root) {
+        if (observer) observer.disconnect();
+        if (!('IntersectionObserver' in window)) return;
+        var links = {};
+        root.querySelectorAll('.toc a').forEach(function (a) {
+          links[a.getAttribute('href').slice(1)] = a;
+        });
+        observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            Object.keys(links).forEach(function (id) {
+              links[id].classList.toggle('current', id === entry.target.id);
+            });
+          });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        root.querySelectorAll('.doc section').forEach(function (s) { observer.observe(s); });
+      }
 
-    const preferredLanguage = window.location.hash === '#en' ? 'en' : 'tr';
-    setLanguage(preferredLanguage);
+      window.setLanguage = function (language, keepHash) {
+        var en = language === 'en';
+        sections.tr.hidden = en;
+        sections.en.hidden = !en;
+        document.documentElement.lang = en ? 'en' : 'tr';
+        document.getElementById('btn-tr').setAttribute('aria-pressed', String(!en));
+        document.getElementById('btn-en').setAttribute('aria-pressed', String(en));
+        document.querySelectorAll('[data-tr]').forEach(function (el) {
+          el.textContent = el.getAttribute(en ? 'data-en' : 'data-tr');
+        });
+        var changes = document.querySelector('.chip a[href^="#changes"]');
+        if (changes) changes.setAttribute('href', en ? '#changes-en' : '#changes');
+        document.title = en ? 'Orbit · Privacy Policy' : 'Orbit · Gizlilik Politikası';
+        var root = en ? sections.en : sections.tr;
+        buildToc(root);
+        watch(root);
+        if (!keepHash) history.replaceState(null, '', en ? '#en' : '#tr');
+      };
+
+      // #en, #tr or a section id such as #en-ads picks the language.
+      function applyHash() {
+        var hash = location.hash.slice(1);
+        var isSection = hash !== '' && hash !== 'tr' && hash !== 'en';
+        var en = hash === 'en' || hash.indexOf('en-') === 0 || hash === 'changes-en';
+        var current = document.documentElement.lang === 'en';
+        if (en !== current || !sections.tr.querySelector('.toc li')) {
+          setLanguage(en ? 'en' : 'tr', isSection || hash === '');
+        }
+        if (isSection) {
+          var target = document.getElementById(hash);
+          if (target) target.scrollIntoView();
+        }
+      }
+
+      window.addEventListener('hashchange', applyHash);
+      applyHash();
+    })();
   </script>
 </body>
 </html>
